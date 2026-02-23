@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe Hub Stacking - El Chiquilín</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+        body { font-family: 'Nunito', sans-serif; }
+        
+        /* Fondo tipo cuadrícula para dar efecto de "plano" o wireframe */
+        .blueprint-bg {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .annotation {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            transform: rotate(-2deg);
+        }
+        
+        .dashed-box {
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='12' ry='12' stroke='%2394A3B8' stroke-width='2' stroke-dasharray='8%2c 8' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+            border-radius: 12px;
+        }
+
+        /* Colores corporativos infantiles suaves */
+        .brand-primary { background-color: #3b82f6; } /* Azul */
+        .brand-secondary { background-color: #10b981; } /* Verde */
+        .brand-accent { background-color: #f59e0b; } /* Amarillo/Naranja */
+        .text-brand { color: #2563eb; }
+    </style>
+</head>
+<body class="blueprint-bg min-h-screen text-slate-800 pb-20">
+
+    <!-- Panel de Control Flotante -->
+    <div class="fixed top-0 left-0 w-full bg-white border-b-2 border-blue-200 z-50 shadow-md p-4 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <h1 class="font-extrabold text-xl text-blue-600 flex items-center">
+                <i class="fa-solid fa-shapes text-yellow-400 mr-2"></i> Maqueta: El Chiquilín
+            </h1>
+            <div class="flex bg-slate-100 rounded-lg p-1 border border-slate-200">
+                <button onclick="switchView('hub')" id="btn-hub" class="px-4 py-2 rounded-md bg-blue-500 text-white font-bold transition-all shadow-sm">1. HUB (Mejor Guardería)</button>
+                <button onclick="switchView('geo')" id="btn-geo" class="px-4 py-2 rounded-md hover:bg-slate-200 text-slate-500 font-bold transition-all">2. SILO (La Petxina)</button>
+            </div>
+        </div>
+        <div class="hidden md:flex items-center text-sm text-slate-500 font-bold">
+            <i class="fa-solid fa-graduation-cap mr-2"></i> Estructura: Hub Stacking
+        </div>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <div class="pt-24 px-4 md:px-8 max-w-6xl mx-auto">
+
+        <!-- ========================================== -->
+        <!-- VISTA 1: PÁGINA HUB (El Tronco)            -->
+        <!-- ========================================== -->
+        <div id="view-hub" class="transition-opacity duration-300">
+            
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6 shadow-sm rounded-r relative">
+                <div class="font-bold text-blue-800">PÁGINA HUB (NIVEL 1)</div>
+                <p class="text-sm text-blue-700">Apunta a la palabra clave principal de ciudad. Centraliza la autoridad y la distribuye mediante el GEO Nav. No hay enlaces horizontales.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <!-- Barra Navegador Falsa -->
+                <div class="bg-slate-100 border-b border-slate-200 p-3 flex items-center gap-2">
+                    <div class="flex gap-1.5"><div class="w-3 h-3 rounded-full bg-red-400"></div><div class="w-3 h-3 rounded-full bg-yellow-400"></div><div class="w-3 h-3 rounded-full bg-green-400"></div></div>
+                    <div class="bg-white px-3 py-1 rounded text-xs text-slate-500 flex-1 text-center font-mono">eichiquilin.com/mejor-guarderia-valencia/</div>
+                </div>
+
+                <div class="p-0">
+                    <!-- HERO: Imagen Geo Localizada & Copy BANK -->
+                    <div class="relative bg-white p-8 md:p-12 border-b border-slate-100 grid md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-4">
+                            <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-3 py-1 rounded-full">Extramurs, Valencia</span>
+                            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800 leading-tight">La <span class="text-blue-600">Mejor Guardería en Valencia</span>: Cerca de tu casa, en ruta a tu trabajo.</h1>
+                            <p class="text-slate-600 font-medium">Sabemos que elegir quién cuidará de tu pequeño es la decisión más importante. Te ofrecemos un entorno de apego seguro (Relacional) con un proyecto bilingüe que facilita tu conciliación diaria (Planificador).</p>
+                        </div>
+                        
+                        <!-- IMAGEN GEO LOCALIZADA (Referencia a tu esquema) -->
+                        <div class="relative">
+                            <div class="dashed-box bg-blue-50 h-64 flex flex-col items-center justify-center text-blue-400 relative">
+                                <i class="fa-solid fa-camera text-4xl mb-2"></i>
+                                <span class="font-bold text-sm text-center px-4">IMAGEN GEO LOCALIZADA<br>(Lat: 39.4715, Long: -0.3860)</span>
+                            </div>
+                            <!-- Nota Adhesiva -->
+                            <div class="absolute -bottom-4 -right-4 bg-yellow-300 text-slate-800 text-xs font-bold p-3 rounded shadow-lg annotation rotate-6">
+                                Señal Geográfica Fuerte
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN: GBP EMBED (Referencia a tu esquema) -->
+                    <div class="bg-slate-50 p-8 md:p-12 border-b border-slate-200">
+                        <div class="text-center mb-8">
+                            <h2 class="text-2xl font-bold text-slate-800">Nuestras Instalaciones en Joan Llorenç, 26</h2>
+                            <p class="text-slate-500">Un espacio seguro diseñado para su desarrollo en el centro de Valencia.</p>
+                        </div>
+                        <div class="relative max-w-3xl mx-auto">
+                            <div class="dashed-box bg-white h-80 flex flex-col items-center justify-center text-slate-400">
+                                <i class="fa-brands fa-google text-4xl mb-3 text-red-500"></i>
+                                <span class="font-bold">GBP EMBED</span>
+                                <span class="text-xs mt-1">Mapa interactivo de la ficha de Google</span>
+                            </div>
+                            <div class="absolute -left-6 top-1/2 bg-red-500 text-white text-xs font-bold px-3 py-2 rounded shadow-lg annotation -rotate-12">
+                                Factor Ranking Local
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN: GEO NAV (Los Silos / Ramas) -->
+                    <div class="bg-white p-8 md:p-12">
+                        <div class="text-center mb-10">
+                            <h2 class="text-2xl font-bold text-slate-800">Encuentra tu ruta de conciliación</h2>
+                            <p class="text-slate-500">Haz clic en tu zona habitual para ver la ruta más rápida hacia nuestra guardería.</p>
+                        </div>
+
+                        <!-- Grid GEO NAV -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                            
+                            <!-- Silo 1 -->
+                            <div class="border-2 border-blue-100 rounded-xl p-6 hover:shadow-lg hover:border-blue-400 transition-all group cursor-pointer bg-white relative overflow-hidden">
+                                <div class="absolute top-0 right-0 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">EJEMPLO CLIC</div>
+                                <div class="flex items-center gap-4">
+                                    <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                        <i class="fa-solid fa-tree-city text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-lg text-slate-800">Guardería cerca de La Petxina</h3>
+                                        <p class="text-sm text-slate-500">A solo 5 min andando del Complejo.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Silo 2 -->
+                            <div class="border-2 border-slate-100 rounded-xl p-6 hover:shadow-lg hover:border-green-400 transition-all group cursor-pointer bg-white">
+                                <div class="flex items-center gap-4">
+                                    <div class="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center text-green-600 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                                        <i class="fa-solid fa-house-chimney-window text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-lg text-slate-800">Familias en Campanar</h3>
+                                        <p class="text-sm text-slate-500">Tu parada perfecta cruzando el río.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Silo 3 -->
+                            <div class="border-2 border-slate-100 rounded-xl p-6 hover:shadow-lg hover:border-yellow-400 transition-all group cursor-pointer bg-white">
+                                <div class="flex items-center gap-4">
+                                    <div class="bg-yellow-100 w-12 h-12 rounded-full flex items-center justify-center text-yellow-600 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+                                        <i class="fa-solid fa-train-subway text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-lg text-slate-800">Guardería en Arrancapins</h3>
+                                        <p class="text-sm text-slate-500">Al lado de Plaza España y Fernando El Católico.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Silo 4 -->
+                            <div class="border-2 border-slate-100 rounded-xl p-6 hover:shadow-lg hover:border-red-400 transition-all group cursor-pointer bg-white">
+                                <div class="flex items-center gap-4">
+                                    <div class="bg-red-100 w-12 h-12 rounded-full flex items-center justify-center text-red-600 group-hover:bg-red-500 group-hover:text-white transition-colors">
+                                        <i class="fa-solid fa-car-side text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-lg text-slate-800">Ruta Avenida del Cid</h3>
+                                        <p class="text-sm text-slate-500">Evita atascos entrando desde Mislata.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        
+                        <!-- Nota GEO Nav -->
+                        <div class="flex justify-center mt-6">
+                            <div class="bg-slate-800 text-white text-xs px-4 py-2 rounded-full annotation shadow-md">
+                                <i class="fa-solid fa-link mr-1"></i> El "GEO Nav": Evita enlaces sueltos en el Footer
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- VISTA 2: PÁGINA DE SILO GEO (La Petxina)   -->
+        <!-- ========================================== -->
+        <div id="view-geo" class="hidden transition-opacity duration-300">
+            
+            <div class="bg-green-50 border-l-4 border-green-500 p-4 mb-6 shadow-sm rounded-r relative">
+                <div class="font-bold text-green-800">PÁGINA GEO SILO (NIVEL 2)</div>
+                <p class="text-sm text-green-700">Esta página "cuelga" del Hub. Ataca la búsqueda hiper-local. Proporción: 85% contenido sobre el barrio, 15% venta de la guardería.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <!-- Barra Navegador Falsa -->
+                <div class="bg-slate-100 border-b border-slate-200 p-3 flex items-center gap-2">
+                    <div class="flex gap-1.5"><div class="w-3 h-3 rounded-full bg-red-400"></div><div class="w-3 h-3 rounded-full bg-yellow-400"></div><div class="w-3 h-3 rounded-full bg-green-400"></div></div>
+                    <div class="bg-white px-3 py-1 rounded text-xs text-slate-500 flex-1 text-center font-mono">eichiquilin.com/mejor-guarderia-valencia/cerca-de-la-petxina/</div>
+                </div>
+
+                <div class="p-0 flex flex-col md:flex-row">
+                    
+                    <!-- SIDE NAV (Como en tu esquema) -->
+                    <div class="w-full md:w-64 bg-slate-50 border-r border-slate-200 p-6">
+                        <h4 class="font-black text-xs text-slate-400 mb-4 uppercase tracking-widest">Zonas de Servicio</h4>
+                        <ul class="space-y-3 text-sm font-bold text-slate-600">
+                            <li class="text-blue-600 bg-blue-50 p-2 rounded-md"><i class="fa-solid fa-caret-right mr-2"></i> La Petxina</li>
+                            <li class="hover:text-blue-500 cursor-pointer p-2"><i class="fa-solid fa-caret-right mr-2 text-transparent"></i> Arrancapins</li>
+                            <li class="hover:text-blue-500 cursor-pointer p-2"><i class="fa-solid fa-caret-right mr-2 text-transparent"></i> Campanar</li>
+                            <li class="hover:text-blue-500 cursor-pointer p-2"><i class="fa-solid fa-caret-right mr-2 text-transparent"></i> Av. del Cid</li>
+                        </ul>
+                    </div>
+
+                    <!-- CONTENIDO PRINCIPAL GEO -->
+                    <div class="flex-1 p-8 md:p-10 bg-white">
+                        
+                        <div class="mb-8">
+                            <span class="text-blue-600 font-bold text-sm tracking-wide uppercase">Educación Infantil 0-3 años</span>
+                            <h1 class="text-3xl font-extrabold text-slate-800 mt-1">Guardería cerca de La Petxina: Conciliación a un paso</h1>
+                            
+                            <!-- Regla 2: Enlace Ascendente -->
+                            <p class="mt-4 text-slate-600 font-medium bg-yellow-50 p-3 rounded-lg border border-yellow-100">
+                                Muchos padres del barrio nos consideran la <a href="#" class="text-blue-600 font-bold underline decoration-2 underline-offset-2">mejor guardería en Valencia</a> gracias a nuestra facilidad de acceso y proyecto educativo. (<i>Enlace Ascendente al Hub</i>).
+                            </p>
+                        </div>
+
+                        <!-- 85% Contenido de Barrio (IA) -->
+                        <div class="space-y-6 text-slate-600 border-l-4 border-slate-200 pl-4 mb-8">
+                            <h3 class="font-bold text-lg text-slate-800">Vida familiar junto al antiguo cauce</h3>
+                            <p>La Petxina se ha consolidado como una de las zonas favoritas para las familias jóvenes en Valencia. Con su proximidad al Complejo Cultural y Deportivo y las extensas áreas verdes del Jardín del Turia, ofrece un entorno seguro e inigualable para pasear con los más pequeños.</p>
+                            <p>Sin embargo, al terminar la baja por maternidad/paternidad, el gran reto para los residentes de calles como Pérez Galdós o Paseo de la Petxina es encontrar un centro de educación infantil que ofrezca plenas garantías antes de la etapa escolar obligatoria.</p>
+                            
+                            <div class="relative w-fit">
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-1 rounded">Sección 85% (Autoridad Tópica Local)</span>
+                            </div>
+                        </div>
+
+                        <!-- 15% Venta -->
+                        <div class="bg-blue-50 p-6 rounded-xl border border-blue-100 mb-10">
+                            <h3 class="font-bold text-xl text-blue-800 mb-2">A 5 minutos andando de ti</h3>
+                            <p class="text-slate-700 mb-4">Si vives en La Petxina o El Botànic, tu mejor opción está a un breve paseo. En la Calle de Joan Llorenç se encuentra **El Chiquilín**. Deja a tu pequeño en manos expertas antes de coger Fernando el Católico hacia tu trabajo.</p>
+                            <button class="bg-yellow-400 hover:bg-yellow-500 text-slate-800 font-bold py-3 px-6 rounded-lg shadow-sm transition-colors">
+                                Solicitar Visita al Centro
+                            </button>
+                            <div class="relative w-fit mt-3">
+                                <span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded">Sección 15% (Conversión)</span>
+                            </div>
+                        </div>
+
+                        <!-- FOOTPRINT TÉCNICO (DRIVING DIRECTIONS) -->
+                        <div class="bg-slate-900 rounded-xl p-8 text-white relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500 rounded-full blur-3xl opacity-20"></div>
+                            
+                            <h3 class="text-xl font-bold mb-6 border-b border-slate-700 pb-2">Ruta de Conciliación: La Petxina -> El Chiquilín</h3>
+                            
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <!-- NAP -->
+                                <div>
+                                    <h4 class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-3">Datos del Centro (NAP)</h4>
+                                    <ul class="space-y-2 font-mono text-sm text-slate-300">
+                                        <li class="flex items-center"><i class="fa-solid fa-school text-yellow-400 w-6"></i> <strong class="text-white">Escuela Infantil El Chiquilín</strong></li>
+                                        <li class="flex items-center"><i class="fa-solid fa-location-dot text-yellow-400 w-6"></i> Carrer de Joan Llorenç, 26, Extramurs</li>
+                                        <li class="flex items-center"><i class="fa-solid fa-phone text-yellow-400 w-6"></i> 46008 Valencia</li>
+                                    </ul>
+                                </div>
+
+                                <!-- MAPA RUTA -->
+                                <div class="relative">
+                                    <h4 class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-3">Walking Directions Embed</h4>
+                                    <div class="dashed-box bg-slate-800 h-32 flex flex-col items-center justify-center text-slate-400 border-slate-600">
+                                        <i class="fa-solid fa-route text-2xl text-blue-400 mb-2"></i>
+                                        <span class="text-xs font-mono text-center px-2">iframe src="...dir_action=navigate..."</span>
+                                    </div>
+                                    <div class="absolute -top-3 -right-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded shadow-lg annotation rotate-3">
+                                        ¡Hackea el Geogrid!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script para cambiar de vista -->
+    <script>
+        function switchView(view) {
+            const hubView = document.getElementById('view-hub');
+            const geoView = document.getElementById('view-geo');
+            const btnHub = document.getElementById('btn-hub');
+            const btnGeo = document.getElementById('btn-geo');
+
+            if (view === 'hub') {
+                hubView.classList.remove('hidden');
+                geoView.classList.add('hidden');
+                
+                btnHub.classList.add('bg-blue-500', 'text-white', 'shadow-sm');
+                btnHub.classList.remove('text-slate-500', 'hover:bg-slate-200');
+                
+                btnGeo.classList.remove('bg-blue-500', 'text-white', 'shadow-sm');
+                btnGeo.classList.add('text-slate-500', 'hover:bg-slate-200');
+            } else {
+                hubView.classList.add('hidden');
+                geoView.classList.remove('hidden');
+
+                btnGeo.classList.add('bg-blue-500', 'text-white', 'shadow-sm');
+                btnGeo.classList.remove('text-slate-500', 'hover:bg-slate-200');
+
+                btnHub.classList.remove('bg-blue-500', 'text-white', 'shadow-sm');
+                btnHub.classList.add('text-slate-500', 'hover:bg-slate-200');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
